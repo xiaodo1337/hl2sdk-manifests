@@ -1,0 +1,59 @@
+{
+    "name": "csmos",
+    "env_var": "HL2SDKCSMOS",
+    "extension": "2.csmos",
+    "code": 31,
+    "define": "CSMOS",
+    "platforms": {
+        "linux": [
+            "x86_64"
+        ]
+    },
+    "source2": false,
+    "include_paths": [
+        "public",
+        "public/engine",
+        "public/mathlib",
+        "public/vstdlib",
+        "public/tier0",
+        "public/tier1",
+        "public/toolframework",
+        "public/game/server",
+        "game/shared",
+        "common"
+    ],
+    "linux": {
+        "defines": [
+            "NO_HOOK_MALLOC",
+            "NO_MALLOC_OVERRIDE",
+            "CSTRIKE_DLL"
+        ],
+        "cflags": [
+            "-Wno-overloaded-virtual",
+            "-Wno-unused-function",
+            "-Wno-unknown-pragmas",
+            "-Wno-dangling-else",
+            "-Wno-unused-variable",
+            "-Wno-unused-private-field",
+            "-Wno-inconsistent-missing-override",
+            "-Wno-tautological-overlap-compare",
+            "-Wno-tautological-constant-out-of-range-compare",
+            "-Wno-undefined-bool-conversion",
+            "-Wno-reorder-ctor",
+            "-Wno-nontrivial-memcall",
+            "-Wno-sync-alignment",
+            "-Wno-deprecated-volatile",
+            "-Wno-deprecated-anon-enum-enum-conversion",
+            "-fPIC"
+        ],
+        "cxxflags": ["-Wno-register"],
+        "x86_64": {
+            "cflags": ["-march=core2"],
+            "dynamic_libs": [
+                "lib/public/linux64/libtier0.so",
+                "lib/public/linux64/libvstdlib.so"
+            ]
+        },
+        "uses_system_cxxlib": false
+    }
+}
